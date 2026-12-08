@@ -8,7 +8,7 @@ Person: Badrinath Sawant, [Operations]
 2. The daily MIS made from this sheet shows only each dealer's gross profit.
 3. Every trade also costs money: brokerage, STT, exchange charges, SEBI fees, stamp duty and GST. Nobody adds these up per dealer.
 4. So bonuses and appraisals go by gross profit. A dealer who trades a lot can look great on gross profit and still earn the firm very little once charges are taken out.
-5. On 7 Dec 2026 the sheet had 781 fills, 505 orders and 8 dealer IDs, all F&O. Statutory charges for just one dealer came to about Rs 1.9 lakh. [add: what was that dealer's gross profit that day?]
+5. On 7 Dec 2026 the sheet had 781 fills, 505 orders and 8 dealer IDs, all F&O. Statutory charges for just one dealer came to about Rs 1.9 lakh, roughly half of the firm's Rs 3.7 lakh total for the day.
 
 ## Existing solutions, and why they don't fit
 
@@ -35,5 +35,5 @@ You type in one trade at a time and it gives the charges for that trade. With ar
 
 - Does the broker charge brokerage per order or per fill? (The sheet has 781 fills but only 505 orders.)
 - Are all trades on NSE? The sheet has no exchange column.
-- Where does the gross P&L per dealer in the MIS come from, and can I get today's figures?
+- Can I see the broker's contract note total for the day, so I can check that my per-dealer charges add up to it?
 - Has anyone ever compared dealers on net P&L instead of gross?
