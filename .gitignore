@@ -1,0 +1,25 @@
+# Raw firm data - never commit (only the anonymized data.csv goes in)
+*.xlsx
+*.xls
+
+# Assignment brief (contains panel scoring section)
+*.docx
+
+# Raw Claude session transcripts (contain hidden context)
+*.jsonl
+
+# Office temp/lock files
+~$*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor / OS
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+desktop.ini
