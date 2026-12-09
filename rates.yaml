@@ -1,0 +1,49 @@
+# Rate card for charges.py. Every number the tool uses lives in this file.
+# Source: Zerodha charges page, https://zerodha.com/charges (checked 2026-12-09).
+# STT on F&O as raised by Budget 2026-27 (from 1 Apr 2026).
+# Percentages are written as fractions: 0.05% -> 0.0005.
+
+exchange: NSE                    # key into txn_charges below; the trade sheet has no exchange column
+
+# Switches (see notes/learnings.md -> Design decisions)
+brokerage_basis: order           # order: cap applies per executed order | fill: per fill
+brokerage_group: order_contract  # order: one order number = one order | order_contract: one per contract
+stt_rounding: none               # none | per_order: round each order's STT to the nearest rupee
+equity_default: intraday         # intraday | delivery: for EQ rows without a 'product' column
+
+gst_rate: 0.18                   # on brokerage + transaction charges + SEBI fees
+sebi_per_crore: 10               # Rs 10 per Rs 1 crore of turnover, buy and sell
+
+segments:
+  futures:
+    brokerage: {pct: 0.0003, max: 20}   # 0.03% or Rs 20 per order, whichever is lower
+    stt_buy: 0
+    stt_sell: 0.0005                    # 0.05%
+    stamp_buy: 0.00002                  # 0.002%
+  options:                              # all values are on premium turnover
+    brokerage: {flat: 20}               # Rs 20 per order
+    stt_buy: 0                          # STT on exercised options is not modelled
+    stt_sell: 0.0015                    # 0.15%
+    stamp_buy: 0.00003                  # 0.003%
+  eq_intraday:
+    brokerage: {pct: 0.0003, max: 20}
+    stt_buy: 0
+    stt_sell: 0.00025                   # 0.025%
+    stamp_buy: 0.00003                  # 0.003%
+  eq_delivery:
+    brokerage: {flat: 0}
+    stt_buy: 0.001                      # 0.1%
+    stt_sell: 0.001                     # 0.1%
+    stamp_buy: 0.00015                  # 0.015%
+
+txn_charges:                     # exchange transaction charges, fraction of turnover
+  NSE:
+    futures: 0.0000183           # 0.00183%
+    options: 0.0003553           # 0.03553% of premium
+    eq_intraday: 0.0000307       # 0.00307%
+    eq_delivery: 0.0000307
+  BSE:
+    futures: 0
+    options: 0.000325            # 0.0325% of premium
+    eq_intraday: 0.0000375       # 0.00375%
+    eq_delivery: 0.0000375
