@@ -162,6 +162,7 @@ The switches in `rates.yaml`, and what each one does to the 7 Dec total:
 - **It trusts the trade sheet.** A row that is well-formed but wrong (wrong dealer, price or quantity) is charged as it stands. One open question for the office: within an order, fills are sometimes up to 2% apart in price (58 of the 93 orders with more than one fill are over 1% apart), and nobody has confirmed that is real rather than an export problem.
 - **Not yet checked against the broker's contract note.** That is the real test, and the FIRM TOTAL line is laid out for it. The trades are on three exchange accounts, so add up all three accounts' notes first (D4's account alone is about ₹61,000). Expect small rounding differences (see above), and on an expiry day the notes will also have STT on exercised options, which this tool leaves out.
 - **Input limits.** One line of data.csv is one row, so quoted fields with line breaks in them are not supported. The `product` column takes only `intraday` and `delivery`, not broker product codes like MIS (intraday) or CNC (delivery). One day at a time.
+- **Only tested on a small day.** The 7 Dec sheet has 781 fills, but real daily sheets run past 4 lakh rows, including equity, across about 30 dealers ([fieldwork.md](fieldwork.md)). The tool hasn't been run at that size, so its speed and memory there are unknown.
 
 ## Open questions for the office
 
