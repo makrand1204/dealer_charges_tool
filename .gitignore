@@ -26,3 +26,6 @@ desktop.ini
 
 # Anonymization mappings (real IDs) - never commit
 private/
+
+# Output of charges.py - regenerate with: python charges.py data.csv
+report.csv
