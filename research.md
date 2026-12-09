@@ -1,6 +1,6 @@
 # Research: Dealer-wise trading charges are missing from our daily MIS
 
-Person: Badrinath Sawant, [Operations]
+Person: Badrinath , [Operations]
 
 ## The problem
 
