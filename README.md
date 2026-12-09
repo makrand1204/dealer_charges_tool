@@ -4,7 +4,7 @@ Works out how much each dealer's trades cost in brokerage and taxes, so each dea
 - **Place:** Dadar, Mumbai
 - **Person:** Badrinath, Operations, who decides dealers' bonuses and appraisals.
 - **Date:** the trade sheet of 7 Dec 2026 (one trading day, futures and options only). Built and tested on 8–9 Dec 2026; not yet checked against the broker's contract note.
-- **Screen recording:** _[link to be added]_
+- **Screen recording:** https://drive.google.com/file/d/1mUfSNvBNUSl3nieXfoJ-x7ETM778aMbe/view?usp=sharing
 
 ## Why
 
