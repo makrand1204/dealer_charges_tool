@@ -28,7 +28,7 @@ You type in one trade at a time and it gives the charges for that trade. With ar
 **2. Zerodha Support, How is STT calculated?** (https://support.zerodha.com/category/account-opening/charges-at-zerodha/statutory-and-exchange/articles/how-is-the-securities-transaction-tax-stt-calculated)
 - STT on F&O went up on 1 April 2026 (Budget 2026-27). Futures: 0.02% to 0.05%. Options premium: 0.1% to 0.15%.
 - It is charged only on the sell side, so my buy/sell column matters.
-- STT is rounded to a whole rupee per trade, which adds up across 781 fills.
+- STT is rounded to the nearest whole rupee, but at what level (per fill, per order or per contract note) is not confirmed. Zerodha's worked examples round per order.
 - Old blog posts still show the old rates. For futures they would give less than half the real STT, so the date of a source matters.
 
 ## Questions to ask at the office

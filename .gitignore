@@ -23,3 +23,6 @@ venv/
 .claude/
 Thumbs.db
 desktop.ini
+
+# Anonymization mappings (real IDs) - never commit
+private/
