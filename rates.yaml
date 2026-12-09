@@ -5,7 +5,7 @@
 
 exchange: NSE                    # key into txn_charges below; the trade sheet has no exchange column
 
-# Switches (see notes/learnings.md -> Design decisions)
+# Switches
 brokerage_basis: order           # order: cap applies per executed order | fill: per fill
 brokerage_group: order_contract  # order: one order number = one order | order_contract: one per contract
 stt_rounding: none               # none | per_order: round each order's STT to the nearest rupee

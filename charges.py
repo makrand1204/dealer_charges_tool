@@ -74,7 +74,8 @@ def load_rates(path):
         needed += [("segments", seg, "brokerage", k) for k in (["flat"] if isinstance(b, dict) and "flat" in b else ["pct", "max"])]
     for keys in needed:
         value = lookup(rates, *keys)
-        if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0:
+        # isfinite: YAML reads .nan and .inf as numbers, and NaN slips past "< 0" (a NaN rate made SEBI 0)
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
             raise SystemExit(f"{path}: {'.'.join(keys)} must be a number >= 0 (write 0.05% as 0.0005), got {value!r}")
     return rates
 

@@ -410,6 +410,8 @@ def test_unusable_data_file_stops_with_a_message(tmp_path, text, message):
     (lambda r: r["segments"]["options"].update(stamp_buy=-0.00003), "segments.options.stamp_buy must be a number >= 0"),
     (lambda r: r["segments"]["futures"]["brokerage"].pop("max"), "segments.futures.brokerage.max must be a number"),
     (lambda r: r.pop("gst_rate"), "gst_rate must be a number >= 0"),
+    (lambda r: r.update(sebi_per_crore=float("nan")), "sebi_per_crore must be a number >= 0"),  # .nan in the YAML
+    (lambda r: r.update(gst_rate=float("inf")), "gst_rate must be a number >= 0"),  # .inf in the YAML
 ])
 def test_rate_card_mistakes_stop_with_a_message(tmp_path, edit, message):
     bad = copy.deepcopy(BASE_RATES)
@@ -454,7 +456,7 @@ def test_live_rates_yaml_is_a_valid_rate_card():
 
 
 def test_real_data_matches_independent_estimate():
-    # notes/learnings.md, 2026-12-09: a separate script on the raw xlsx put the
+    # 2026-12-09: a separate script on the raw xlsx put the
     # statutory charges (everything except brokerage and its GST) at Rs 3,70,035.46
     # (exactly 3,70,035.4636; adding the paise-rounded parts gives .47).
     fills, problems = charges.load_fills(ROOT / "data.csv")
