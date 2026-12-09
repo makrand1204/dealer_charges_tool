@@ -22,7 +22,7 @@ You type in one trade at a time and it gives the charges for that trade. With ar
 
 **1. Zerodha, Charges page** (https://zerodha.com/charges)
 - Lists brokerage and statutory charges for each segment: delivery, intraday, futures and options.
-- Brokerage is per executed order (futures: Rs 20 or 0.03%, whichever is lower; options: flat Rs 20). STT, stamp duty and exchange charges depend on turnover. [check these numbers against the page before committing]
+- Brokerage is per executed order (futures: Rs 20 or 0.03%, whichever is lower; options: flat Rs 20). STT, stamp duty and exchange charges depend on turnover. 
 - I'll use this as my rate card. Company's broker may charge differently, so every rate goes in one config file.
 
 **2. Zerodha Support, How is STT calculated?** (https://support.zerodha.com/category/account-opening/charges-at-zerodha/statutory-and-exchange/articles/how-is-the-securities-transaction-tax-stt-calculated)
